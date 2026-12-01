@@ -67,7 +67,7 @@ func reviewedCompanionJob(mode string) map[string]any {
 	if mode == "apply" {
 		steps = append(steps, map[string]any{
 			"name": companionDisplayLabel{}, "id": "app",
-			"uses": "actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+			"uses": "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
 			"with": map[string]any{
 				"app-id":      "${{ vars.DEPENDABOT_COMPANION_APP_ID }}",
 				"private-key": "${{ secrets.DEPENDABOT_COMPANION_APP_PRIVATE_KEY }}",
