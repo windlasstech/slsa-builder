@@ -1,0 +1,19 @@
+internal/dependabot/workflow_reviewed_test.go
+  s_ce13c424ac3dfe::t_1d2a12e2609018 70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b29a08169e3103c96c571ab70c8d865aadae443",
+  "prompts": {},
+  "sessions": {
+    "s_ce13c424ac3dfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_dccf3a087ffemXbqWldkYJUZi5",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    }
+  }
+}
