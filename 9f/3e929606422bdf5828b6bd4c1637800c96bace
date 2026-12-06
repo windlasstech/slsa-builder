@@ -1,0 +1,54 @@
+docs/decisions/AGENTS.md
+  s_df9751ab9852ed::t_4e156f544f3315 101
+docs/decisions/README.md
+  s_df9751ab9852ed::t_ec4d20dc21265a 41,302
+.github/workflows/dependabot-auto-merge.yml
+  s_df9751ab9852ed::t_4cf300ee6693e6 106-109
+  s_df9751ab9852ed::t_a2b92ee0bcd005 98-100,104
+  s_df9751ab9852ed::t_15ca7e9037fef3 88,92,96-97
+  s_df9751ab9852ed::t_17161a0c69b82f 101-103
+  s_df9751ab9852ed::t_c7de59074a6fbf 110-116,118-123
+  s_df9751ab9852ed::t_e2c9ddcc169d1c 27-29
+  s_df9751ab9852ed::t_92b2288054c36f 117
+  s_df9751ab9852ed::t_5484fc89d16bbc 17-18
+  s_df9751ab9852ed::t_0749e4cd36e987 66
+  s_df9751ab9852ed::t_a542ea8ff31aa6 50
+  s_df9751ab9852ed::t_0b4bd5ed89763b 1-16,19-26,30-49,51-65,67-68,76-87,89-91,93-95,105,124-136
+  s_df9751ab9852ed::t_b0340b2fc096e9 69-75
+.github/CODEOWNERS
+  s_df9751ab9852ed::t_da9a8e8e60a76e 1-6
+docs/decisions/README.ko.md
+  s_df9751ab9852ed::t_ec4d20dc21265a 40,297
+.github/workflows/AGENTS.md
+  s_df9751ab9852ed::t_7031072e0159c0 89-90
+  s_df9751ab9852ed::t_f56e13fa74b23a 80,86-88
+  s_df9751ab9852ed::t_ec4d20dc21265a 81-85
+  s_df9751ab9852ed::t_e604b483ec2c86 91-95
+  s_df9751ab9852ed::t_5484fc89d16bbc 29-34,36-40
+  s_df9751ab9852ed::t_cf8661b56a3167 19
+  s_df9751ab9852ed::t_be96f92ce79c5c 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9f3e929606422bdf5828b6bd4c1637800c96bace",
+  "prompts": {},
+  "sessions": {
+    "s_ce13c424ac3dfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_dccf3a087ffemXbqWldkYJUZi5",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    },
+    "s_df9751ab9852ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_db5065094ffeSYHlbVaQ9IPBBX",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    }
+  }
+}
