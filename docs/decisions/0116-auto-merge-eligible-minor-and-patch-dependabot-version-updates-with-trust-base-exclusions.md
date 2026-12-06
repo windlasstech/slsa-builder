@@ -11,8 +11,9 @@ decision-makers: Yunseo Kim
 ## Context and Problem Statement
 
 The repository uses Dependabot for routine dependency maintenance. Version updates are scheduled
-weekly, limited to minor and patch updates, grouped by ecosystem, and subject to a cooldown before
-adoption. Until now the maintainer has manually reviewed, approved, and merged every Dependabot pull
+weekly and subject to a cooldown before adoption. Named, pattern-based dependency groups include
+only minor and patch updates; ungrouped updates, including major updates, can still open pull
+requests. Until now the maintainer has manually reviewed, approved, and merged every Dependabot pull
 request. In practice, dependency-only minor and patch updates outside the signing trust base have
 not required rejection or modification.
 
