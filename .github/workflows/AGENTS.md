@@ -77,17 +77,21 @@ Also: `.github/actionlint.yaml` — scoped suppressions, see below.
   obtains a repository-scoped App token with default revocation. Never download or execute PR
   artifacts, authorize from logs, auto-merge, or bypass Dependency Review. Static rejection tests
   live in `internal/dependabot/workflow_security_test.go`.
-- **Dependabot version-update auto-merge**: `dependabot-auto-merge.yml` implements ADR 0116. Its
-  `EXCLUDED_DEPENDENCY_PREFIXES` list is the explicit trust-base exclusion configuration; extend it
+- **Dependabot version-update auto-merge**: `dependabot-auto-merge.yml` implements ADR 0116 by
+  calling `windlasstech/.github/.github/workflows/dependabot-auto-merge-reusable.yml@main`. Its
+  `excluded-dependency-prefixes` input is the explicit trust-base exclusion configuration; extend it
   for any dependency whose bump requires coupled specification, fixture, descriptor, or provenance
-  updates. Security updates are excluded through `dependabot/fetch-metadata` alert lookup. The
+  updates. `allowed-dependency-files` lists the exact manifest and lockfile paths eligible for
+  automation. Security updates are excluded through `dependabot/fetch-metadata` alert lookup. The
   lookup App needs `Dependabot alerts: Read only` plus read access to contents and pull requests;
-  configure `DEPENDABOT_AUTOMATION_APP_ID` as a repository variable and
+  configure `DEPENDABOT_AUTOMATION_APP_CLIENT_ID` as a repository variable and
   `DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY` as a Dependabot secret. Lookup or credential failure must
-  prevent approval and merge. The workflow never checks out or executes PR code. GitHub auto-merge
-  and the required checks must be enabled in repository/ruleset settings before this workflow can
-  merge. GitHub Actions bumps change workflow files and are therefore intentionally ineligible; this
-  also prevents a PR-modified workflow definition from running with this job's write token.
+  prevent approval and merge. The workflow never checks out or executes PR code. GitHub auto-merge,
+  Actions-based pull-request approval, and the required checks must be enabled in repository/ruleset
+  settings before this workflow can merge. GitHub Actions bumps change workflow files and are
+  therefore intentionally ineligible. The reusable workflow unconditionally refuses approval and
+  merge for workflow changes, but that refusal does not prevent a PR-modified caller definition from
+  running; required code-owner review remains the gate for accepting such changes.
   `.github/CODEOWNERS` assigns `@yunseo-kim` to every path by default, then leaves only `go.mod`,
   `go.sum`, `package.json`, and `pnpm-lock.yaml` without an owner. This preserves routine dependency
   auto-merge while requiring human code-owner review for every other path, including newly added

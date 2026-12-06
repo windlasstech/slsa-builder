@@ -16,121 +16,20 @@ jobs:
     if:
       github.repository == 'windlasstech/slsa-builder' && github.event.pull_request.user.login ==
       'dependabot[bot]' && github.event.pull_request.base.ref == 'main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
-    env:
-      PR_URL: ${{ github.event.pull_request.html_url }}
-      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      EXCLUDED_DEPENDENCY_PREFIXES: |
+    uses: windlasstech/.github/.github/workflows/dependabot-auto-merge-reusable.yml@main
+    with:
+      automation-client-id: ${{ vars.DEPENDABOT_AUTOMATION_APP_CLIENT_ID }}
+      target-branch: main
+      excluded-dependency-prefixes: |
         github.com/sigstore/
         github.com/in-toto/
-    steps:
-      - name: Harden the runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-        with:
-          egress-policy: block
-          allowed-endpoints: >
-            api.github.com:443 github.com:443
-
-      # Alert lookup requires an App with Dependabot alerts read access. Missing
-      # credentials fail the job before approval or merge.
-      - name: Obtain alert-lookup token
-        id: app
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          app-id: ${{ vars.DEPENDABOT_AUTOMATION_APP_ID }}
-          private-key: ${{ secrets.DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY }}
-          owner: windlasstech
-          repositories: slsa-builder
-          permission-contents: read
-          permission-pull-requests: read
-          permission-vulnerability-alerts: read
-
-      - name: Read Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-        with:
-          github-token: ${{ steps.app.outputs.token }}
-          alert-lookup: true
-
-      - name: Classify update eligibility
-        id: eligibility
-        env:
-          ALERT_STATE: ${{ steps.metadata.outputs.alert-state }}
-          GHSA_ID: ${{ steps.metadata.outputs.ghsa-id }}
-          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
-          DEPENDENCY_NAMES: ${{ steps.metadata.outputs.dependency-names }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          case "$ALERT_STATE" in
-            "" | OPEN | FIXED | DISMISSED) ;;
-            *)
-              echo "Unrecognized Dependabot alert state; refusing automation."
-              exit 1
-              ;;
-          esac
-          if [[ -n "$ALERT_STATE" || -n "$GHSA_ID" ]]; then
-            echo "Security update remains under manual review."
-            exit 0
-          fi
-          case "$UPDATE_TYPE" in
-            version-update:semver-minor | version-update:semver-patch) ;;
-            *)
-              echo "Update type is outside the minor/patch policy."
-              exit 0
-              ;;
-          esac
-          IFS=',' read -r -a packages <<< "$DEPENDENCY_NAMES"
-          if [[ -z "${DEPENDENCY_NAMES//[[:space:],]/}" ]]; then
-            echo "No dependency metadata is available."
-            exit 0
-          fi
-          package_count=0
-          for package in "${packages[@]}"; do
-            package="${package#"${package%%[![:space:]]*}"}"
-            package="${package%"${package##*[![:space:]]}"}"
-            [[ -z "$package" ]] && continue
-            package_count=$((package_count + 1))
-            while IFS= read -r prefix; do
-              [[ -z "$prefix" ]] && continue
-              if [[ "$package" == "$prefix"* ]]; then
-                echo "Excluded dependency: $package"
-                exit 0
-              fi
-            done <<< "$EXCLUDED_DEPENDENCY_PREFIXES"
-          done
-          if [[ $package_count -eq 0 ]]; then
-            echo "No usable dependency metadata is available."
-            exit 0
-          fi
-          changed_files="$(gh pr diff --name-only "$PR_URL")"
-          if [[ -z "${changed_files//[[:space:]]/}" ]]; then
-            echo "No changed-file evidence is available; refusing automation."
-            exit 1
-          fi
-          while IFS= read -r path; do
-            case "$path" in
-              go.mod | go.sum | package.json | pnpm-lock.yaml) ;;
-              *)
-                echo "Changed path is outside the dependency-file policy: $path"
-                exit 0
-                ;;
-            esac
-          done <<< "$changed_files"
-          echo "eligible=true" >> "$GITHUB_OUTPUT"
-
-      - name: Approve eligible update
-        if: steps.eligibility.outputs.eligible == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh pr review --approve "$PR_URL"
-
-      - name: Enable auto-merge for the reviewed head
-        if: steps.eligibility.outputs.eligible == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
+      allowed-dependency-files: |
+        go.mod
+        go.sum
+        package.json
+        pnpm-lock.yaml
+    secrets:
+      DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY: ${{ secrets.DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY }}
