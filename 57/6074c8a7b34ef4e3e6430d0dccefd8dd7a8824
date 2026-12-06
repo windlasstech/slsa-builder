@@ -1,0 +1,36 @@
+docs/decisions/0116-auto-merge-eligible-minor-and-patch-dependabot-version-updates-with-trust-base-exclusions.md
+  s_df9751ab9852ed::t_07af39f80f9721 1-3,5-14,18-20,30-60,64-69,72,75-87,91-93,97-109,123-134,137-159,162-199,202-253,256-258
+  s_df9751ab9852ed::t_60b126880348bf 4
+  s_df9751ab9852ed::t_8c290472b60e14 112-113,118
+  s_df9751ab9852ed::t_f69ae6a877b534 110-111,114-117
+  s_df9751ab9852ed::t_a2fbb53e1685d5 160-161
+  s_df9751ab9852ed::t_45bfc70887da96 15-17,21-29,61-63,70-71,73-74,88-90,94-96,119-122,135-136,200-201,254-255
+docs/decisions/README.md
+  s_df9751ab9852ed::t_b5ddbdec080904 32
+  s_df9751ab9852ed::t_45bfc70887da96 41,302
+docs/decisions/AGENTS.md
+  s_df9751ab9852ed::t_ee5aea9eee5a09 50
+  s_df9751ab9852ed::t_1d142b5aafdf3c 101
+  s_df9751ab9852ed::t_5b1b8efdc2e6b1 7
+AGENTS.md
+  s_df9751ab9852ed::t_a73ce8646fbbeb 45
+docs/decisions/README.ko.md
+  s_df9751ab9852ed::t_45bfc70887da96 40,297
+  s_df9751ab9852ed::t_5e19836bf58676 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "576074c8a7b34ef4e3e6430d0dccefd8dd7a8824",
+  "prompts": {},
+  "sessions": {
+    "s_df9751ab9852ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_db5065094ffeSYHlbVaQ9IPBBX",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    }
+  }
+}
