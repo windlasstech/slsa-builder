@@ -16,6 +16,7 @@ workflows are hardened by default; the authoritative security policy lives in
 ├── fuzz.yml                    # scheduled/manual deep fuzz matrix (10 min/target), corpus upload
 ├── autofix.yml                 # autoformat PRs/pushes with Prettier, golangci-lint fmt, shfmt
 ├── dependabot-companion.yml    # automatic Lint-completed read-only plan; disabled-by-default App apply
+├── dependabot-auto-merge.yml   # eligible minor/patch version-update approval and deferred merge (ADR 0116)
 ├── dependency-review.yml       # PR/merge-group dependency review gate (org reusable)
 ├── osv-scanner.yml             # PR/merge-group scan + full scan on push to main and weekly schedule
 └── scorecard.yml               # OpenSSF Scorecard on branch-protection/main/schedule events
@@ -25,17 +26,18 @@ Also: `.github/actionlint.yaml` — scoped suppressions, see below.
 
 ## WHERE TO LOOK
 
-| Task                        | File                          | Notes                                                                             |
-| --------------------------- | ----------------------------- | --------------------------------------------------------------------------------- |
-| Production npm profile      | `js-ts-npm-package-slsa3.yml` | `workflow_call` only; 7 inputs / 7 outputs; three-job graph.                      |
-| Required code-quality gate  | `lint.yml`                    | PR + push to `main` + dispatch; `go test ./...` + Codecov upload, 30s fuzz smoke. |
-| Deep fuzz conformance       | `fuzz.yml`                    | Weekly Mon 04:00 UTC + dispatch; same matrix as lint smoke, 10 min per target.    |
-| Autoformat a PR             | `autofix.yml`                 | Pushes formatter fixes via `autofix.ci`; never touches `testdata/` fixtures.      |
-| Dependency review           | `dependency-review.yml`       | Ignores docs/markdown-only changes on PRs; merge groups unfiltered.               |
-| Vulnerability scanning      | `osv-scanner.yml`             | Org reusable workflows; separate PR and full-scan jobs.                           |
-| Supply-chain scorecard      | `scorecard.yml`               | Org reusable workflow; top-level `permissions: read-all` is intentional.          |
-| Local hook equivalents      | `lefthook.yml`                | Pre-commit formatters → linters; commit-msg DCO check.                            |
-| Workflow conformance checks | `internal/workflowcheck/`     | Static checker for the production workflow's contract.                            |
+| Task                        | File                          | Notes                                                                               |
+| --------------------------- | ----------------------------- | ----------------------------------------------------------------------------------- |
+| Production npm profile      | `js-ts-npm-package-slsa3.yml` | `workflow_call` only; 7 inputs / 7 outputs; three-job graph.                        |
+| Required code-quality gate  | `lint.yml`                    | PR + push to `main` + dispatch; `go test ./...` + Codecov upload, 30s fuzz smoke.   |
+| Deep fuzz conformance       | `fuzz.yml`                    | Weekly Mon 04:00 UTC + dispatch; same matrix as lint smoke, 10 min per target.      |
+| Autoformat a PR             | `autofix.yml`                 | Pushes formatter fixes via `autofix.ci`; never touches `testdata/` fixtures.        |
+| Dependabot version updates  | `dependabot-auto-merge.yml`   | Excludes security updates and trust-base modules; merges only after required gates. |
+| Dependency review           | `dependency-review.yml`       | Ignores docs/markdown-only changes on PRs; merge groups unfiltered.                 |
+| Vulnerability scanning      | `osv-scanner.yml`             | Org reusable workflows; separate PR and full-scan jobs.                             |
+| Supply-chain scorecard      | `scorecard.yml`               | Org reusable workflow; top-level `permissions: read-all` is intentional.            |
+| Local hook equivalents      | `lefthook.yml`                | Pre-commit formatters → linters; commit-msg DCO check.                              |
+| Workflow conformance checks | `internal/workflowcheck/`     | Static checker for the production workflow's contract.                              |
 
 ## CONVENTIONS
 
@@ -75,6 +77,22 @@ Also: `.github/actionlint.yaml` — scoped suppressions, see below.
   obtains a repository-scoped App token with default revocation. Never download or execute PR
   artifacts, authorize from logs, auto-merge, or bypass Dependency Review. Static rejection tests
   live in `internal/dependabot/workflow_security_test.go`.
+- **Dependabot version-update auto-merge**: `dependabot-auto-merge.yml` implements ADR 0116. Its
+  `EXCLUDED_DEPENDENCY_PREFIXES` list is the explicit trust-base exclusion configuration; extend it
+  for any dependency whose bump requires coupled specification, fixture, descriptor, or provenance
+  updates. Security updates are excluded through `dependabot/fetch-metadata` alert lookup. The
+  lookup App needs `Dependabot alerts: Read only` plus read access to contents and pull requests;
+  configure `DEPENDABOT_AUTOMATION_APP_ID` as a repository variable and
+  `DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY` as a Dependabot secret. Lookup or credential failure must
+  prevent approval and merge. The workflow never checks out or executes PR code. GitHub auto-merge
+  and the required checks must be enabled in repository/ruleset settings before this workflow can
+  merge. GitHub Actions bumps change workflow files and are therefore intentionally ineligible; this
+  also prevents a PR-modified workflow definition from running with this job's write token.
+  `.github/CODEOWNERS` assigns `@yunseo-kim` to every path by default, then leaves only `go.mod`,
+  `go.sum`, `package.json`, and `pnpm-lock.yaml` without an owner. This preserves routine dependency
+  auto-merge while requiring human code-owner review for every other path, including newly added
+  files. Do not assign owners to those four dependency files, because that would make every
+  dependency update manual.
 - **Signing**: provenance signing is Go-native (ADR 0077); `actions/attest` is forbidden in the
   production workflow and `workflow-check` rejects it.
 
