@@ -26,6 +26,7 @@ jobs:
       excluded-dependency-prefixes: |
         github.com/sigstore/
         github.com/in-toto/
+        github.com/cyberphone/json-canonicalization
       allowed-dependency-files: |
         go.mod
         go.sum

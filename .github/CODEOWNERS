@@ -1,5 +1,8 @@
 * @yunseo-kim
 
+# Dependabot version-update automation covers only these manifest and lockfile paths.
+# CODEOWNERS cannot distinguish dependencies or directives within a file; manual
+# changes still require the main ruleset's independent human review.
 /go.mod
 /go.sum
 /package.json
