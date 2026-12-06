@@ -1,0 +1,24 @@
+docs/decisions/README.md
+  s_df9751ab9852ed::t_c1354c873ddf7e 302
+docs/decisions/README.ko.md
+  s_df9751ab9852ed::t_c1354c873ddf7e 297
+.github/workflows/AGENTS.md
+  s_df9751ab9852ed::t_c1354c873ddf7e 89-90
+  s_df9751ab9852ed::t_91f6ec87e48b4d 87-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f94d1b0baad0df873b6c4b7138cf6a52c953899a",
+  "prompts": {},
+  "sessions": {
+    "s_df9751ab9852ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_db5065094ffeSYHlbVaQ9IPBBX",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    }
+  }
+}
