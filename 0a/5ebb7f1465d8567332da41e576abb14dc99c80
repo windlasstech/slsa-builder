@@ -1,0 +1,42 @@
+internal/dependabot/transition_test.go
+  s_ce13c424ac3dfe::t_90d220d014ddc8 92-95
+  s_df9751ab9852ed::t_766b28d1e30c3f 96-97
+docs/dependency-selection.md
+  s_ce13c424ac3dfe::t_8387a5dde242c1 101-105
+  s_ce13c424ac3dfe::t_75b4b0b050178c 99-100
+internal/dependabot/rejection_test.go
+  s_ce13c424ac3dfe::t_fce8c06a7ef606 17
+internal/dependabot/transition.go
+  s_df9751ab9852ed::t_1b9f1e2d596dd1 167-176
+  s_ce13c424ac3dfe::t_d231f9bc38e80e 85
+  s_ce13c424ac3dfe::t_c6942a285afa80 125-129
+  s_df9751ab9852ed::t_2e7b1049e71e4a 124
+  s_ce13c424ac3dfe::t_9410d60874f128 130-166,177-209
+  s_ce13c424ac3dfe::t_2a7f692e121d7b 27-28
+  s_ce13c424ac3dfe::t_d0c13badfc3339 29-31
+  s_df9751ab9852ed::t_b0fa01184f63f2 84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0a5ebb7f1465d8567332da41e576abb14dc99c80",
+  "prompts": {},
+  "sessions": {
+    "s_ce13c424ac3dfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_dccf3a087ffemXbqWldkYJUZi5",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    },
+    "s_df9751ab9852ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_db5065094ffeSYHlbVaQ9IPBBX",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    }
+  }
+}
