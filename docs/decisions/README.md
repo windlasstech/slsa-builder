@@ -299,7 +299,7 @@ of this table; they are recorded in each ADR's `relations` frontmatter field.
 | 0113 | Define the common `builderDependencies` descriptor shape with `name` as the identity key                          | Core profile contract, SLSA provenance v1, JS/TS npm provenance and publish, release manifest, verification policy and fixtures                                                                  |
 | 0114 | Record the publish-stage npm CLI in `builderDependencies`                                                         | SLSA provenance v1, JS/TS npm provenance and publish, verification policy and fixtures                                                                                                           |
 | 0115 | Record revision-specific descriptor expectations in signed release manifests                                      | Release manifest, verification policy and fixtures (prospective contract; schema and detailed specifications and implementation pending)                                                         |
-| 0116 | Auto-merge eligible minor and patch Dependabot version updates with trust-base exclusions                         | Dependency selection policy                                                                                                                                                                      |
+| 0116 | Auto-merge eligible minor and patch Dependabot version updates with trust-base exclusions                         | Tooling-only: [dependency selection policy](../dependency-selection.md) and [workflow guide](../../.github/workflows/AGENTS.md)                                                                  |
 
 ### Superseded or deprecated ADRs (historical only)
 

@@ -294,7 +294,7 @@ generic runner URI, mode URI 사이에서 변화하므로 그것이 결정 축�
 | 0113 | Define the common `builderDependencies` descriptor shape with `name` as the identity key                          | Core profile contract, SLSA provenance v1, JS/TS npm provenance and publish, release manifest, verification policy and fixtures                                                     |
 | 0114 | Record the publish-stage npm CLI in `builderDependencies`                                                         | SLSA provenance v1, JS/TS npm provenance and publish, verification policy and fixtures                                                                                              |
 | 0115 | 서명된 release manifest에 revision별 descriptor 기대값을 기록                                                     | Release manifest, verification policy and fixtures(향후 적용 계약, 스키마와 상세 명세 및 구현은 후속 작업 필요)                                                                     |
-| 0116 | 신뢰 기반 예외를 둔 적격 minor/patch Dependabot 버전 업데이트 자동 머지                                           | Dependency selection 정책                                                                                                                                                           |
+| 0116 | 신뢰 기반 예외를 둔 적격 minor/patch Dependabot 버전 업데이트 자동 머지                                           | Tooling-only: [dependency selection 정책](../dependency-selection.md) 및 [workflow 안내](../../.github/workflows/AGENTS.md)                                                         |
 
 ### 대체 혹은 폐기된 ADR (과거 맥락으로만 참조)
 

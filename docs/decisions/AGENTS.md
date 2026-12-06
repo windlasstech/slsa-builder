@@ -52,7 +52,7 @@ docs/decisions/
 └── AGENTS.md
 ```
 
-ADR numbering is sequential from `0000` through `0115`. See the WHERE TO LOOK table below for topic
+ADR numbering is sequential from `0000` through `0116`. See the WHERE TO LOOK table below for topic
 groupings.
 
 Live operational evidence (the npm M1 dogfood records and verification procedure in `docs/dogfood/`)
