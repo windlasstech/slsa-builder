@@ -28,7 +28,7 @@
 ## ADR 목록
 
 ADR 파일은 MADR 4.0.0 문서이며, 네 자리 순번과 kebab-case 제목을 사용합니다. 현재 순번은 `0000`부터
-`0115`까지입니다.
+`0116`까지입니다.
 
 | ADR                  | 주제                                            | 설명                                                                                                                                                                                                                   |
 | -------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -37,6 +37,7 @@ ADR 파일은 MADR 4.0.0 문서이며, 네 자리 순번과 kebab-case 제목을
 | 0038–0052            | GitHub Release 에셋 프로필                      | 릴리스 에셋 subject, buildType URI, 퍼블리셔 모델, 생산자 인계, sidecar 배포, npm composition과 과거 결정.                                                                                                             |
 | 0053–0054, 0062      | 릴리스 매니페스트 및 신뢰 생산자 정책           | 3개 작업 서명 경계, 릴리스 매니페스트 predicate URI, 신뢰 생산자 정책 교집합과 충돌 처리.                                                                                                                              |
 | 0115                 | Release metadata의 revision별 descriptor 기대값 | 관리되는 tagged source에서 도출한 descriptor 기대값을 인증된 release manifest에 포함하는 방식. 이를 구현한 첫 릴리스부터 적용.                                                                                         |
+| 0116                 | Dependabot 버전 업데이트 머지 게이트            | 신뢰 기반 및 결합 산출물 예외를 제외한 적격 minor/patch 의존성 전용 업데이트의 자동 승인과 자동 머지. 필수 체크, 민감 경로 리뷰, 사후 감사는 유지.                                                                     |
 | 0055                 | 서명 어댑터 Statement 구성                      | `actions/attest` custom mode와 서명 후 Statement 검사. 이후 Go-native 서명기로 대체.                                                                                                                                   |
 | 0056                 | 비선택 lockfile 진단                            | 매니페스트가 선택한 패키지 매니저 환경의 stale lockfile 처리.                                                                                                                                                          |
 | 0057–0060, 0108      | 공개 npm 릴리스 인터페이스 및 퍼블리셔 권한     | 단일 공개 진입점, 최소 `workflow_call` 인터페이스, 동일 저장소 대상과 최소 권한 퍼블리셔, 분리된 내부 권한, 제거된 `release-tag` 및 `provenance-sidecar` 입력, built tag 파생과 필수 sidecar 배포.                     |
@@ -293,6 +294,7 @@ generic runner URI, mode URI 사이에서 변화하므로 그것이 결정 축�
 | 0113 | Define the common `builderDependencies` descriptor shape with `name` as the identity key                          | Core profile contract, SLSA provenance v1, JS/TS npm provenance and publish, release manifest, verification policy and fixtures                                                     |
 | 0114 | Record the publish-stage npm CLI in `builderDependencies`                                                         | SLSA provenance v1, JS/TS npm provenance and publish, verification policy and fixtures                                                                                              |
 | 0115 | 서명된 release manifest에 revision별 descriptor 기대값을 기록                                                     | Release manifest, verification policy and fixtures(향후 적용 계약, 스키마와 상세 명세 및 구현은 후속 작업 필요)                                                                     |
+| 0116 | 신뢰 기반 예외를 둔 적격 minor/patch Dependabot 버전 업데이트 자동 머지                                           | Tooling-only: [dependency selection 정책](../dependency-selection.md) 및 [workflow 안내](../../.github/workflows/AGENTS.md)                                                         |
 
 ### 대체 혹은 폐기된 ADR (과거 맥락으로만 참조)
 

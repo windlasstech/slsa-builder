@@ -1,0 +1,36 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Review eligible version update
+    if:
+      github.repository == 'windlasstech/slsa-builder' && github.event.pull_request.user.login ==
+      'dependabot[bot]' && github.event.pull_request.base.ref == 'main'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: windlasstech/.github/.github/workflows/dependabot-auto-merge-reusable.yml@main
+    with:
+      automation-client-id: ${{ vars.DEPENDABOT_AUTOMATION_APP_CLIENT_ID }}
+      target-branch: main
+      excluded-dependency-prefixes: |
+        github.com/sigstore/
+        github.com/in-toto/
+        github.com/cyberphone/json-canonicalization
+      allowed-dependency-files: |
+        go.mod
+        go.sum
+        package.json
+        pnpm-lock.yaml
+    secrets:
+      DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY: ${{ secrets.DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY }}

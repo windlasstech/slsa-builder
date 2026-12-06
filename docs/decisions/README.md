@@ -29,7 +29,7 @@ accepted ADR, stop and write a new ADR rather than editing the accepted ADR body
 ## ADR inventory
 
 ADR files are MADR 4.0.0 documents with sequential four-digit numbers and kebab-case titles. The
-sequence currently runs from `0000` through `0115`.
+sequence currently runs from `0000` through `0116`.
 
 | ADRs                 | Topic                                                         | Notes                                                                                                                                                                                                                                     |
 | -------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -38,6 +38,7 @@ sequence currently runs from `0000` through `0115`.
 | 0038–0052            | GitHub Release asset profile                                  | Release asset subjects, buildType URIs, publisher model, producer handoff, sidecar distribution, npm composition and historical decisions.                                                                                                |
 | 0053–0054, 0062      | Release manifest and trusted producer policy                  | Three-job signing boundary, release manifest predicate URI, trusted producer policy intersection and conflict handling.                                                                                                                   |
 | 0115                 | Revision-specific descriptor expectations in release metadata | Descriptor expectations generated from governed tagged source and carried by authenticated release manifests; first implementing release onward.                                                                                          |
+| 0116                 | Dependabot version-update merge gates                         | Automatic approval and merge for eligible minor/patch dependency-only updates outside trust-base and coupled-artifact exclusions; required checks, sensitive-path review, and audit remain in force.                                      |
 | 0055                 | Signing adapter Statement construction                        | `actions/attest` custom mode and post-sign Statement checks, later superseded by the Go-native signer.                                                                                                                                    |
 | 0056                 | Non-selected lockfile diagnostics                             | Stale lockfile handling under manifest-selected package managers.                                                                                                                                                                         |
 | 0057–0060, 0108      | Public npm release interface and publisher authority          | Single public entrypoint, minimal `workflow_call` interface, same-repository least-privilege publisher, separated internal authority, removed `release-tag` and `provenance-sidecar` inputs, built-tag derivation and mandatory sidecars. |
@@ -298,6 +299,7 @@ of this table; they are recorded in each ADR's `relations` frontmatter field.
 | 0113 | Define the common `builderDependencies` descriptor shape with `name` as the identity key                          | Core profile contract, SLSA provenance v1, JS/TS npm provenance and publish, release manifest, verification policy and fixtures                                                                  |
 | 0114 | Record the publish-stage npm CLI in `builderDependencies`                                                         | SLSA provenance v1, JS/TS npm provenance and publish, verification policy and fixtures                                                                                                           |
 | 0115 | Record revision-specific descriptor expectations in signed release manifests                                      | Release manifest, verification policy and fixtures (prospective contract; schema and detailed specifications and implementation pending)                                                         |
+| 0116 | Auto-merge eligible minor and patch Dependabot version updates with trust-base exclusions                         | Tooling-only: [dependency selection policy](../dependency-selection.md) and [workflow guide](../../.github/workflows/AGENTS.md)                                                                  |
 
 ### Superseded or deprecated ADRs (historical only)
 

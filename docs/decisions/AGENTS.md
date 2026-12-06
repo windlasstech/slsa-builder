@@ -4,7 +4,7 @@
 
 Architecture decision records for the SLSA builder. Each ADR is a MADR 4.0.0 document with a
 sequential four-digit number and a kebab-case title. The sequence currently runs from `0000` through
-`0115`.
+`0116`.
 
 ## STRUCTURE
 
@@ -47,11 +47,12 @@ docs/decisions/
 ├── 0113-define-the-common-builderdependencies-descriptor-shape.md
 ├── 0114-record-the-publish-stage-npm-cli-in-builderdependencies.md
 ├── 0115-record-revision-specific-descriptor-expectations-in-signed-release-manifests.md
+├── 0116-auto-merge-eligible-minor-and-patch-dependabot-version-updates-with-trust-base-exclusions.md
 ├── README.md / README.ko.md
 └── AGENTS.md
 ```
 
-ADR numbering is sequential from `0000` through `0115`. See the WHERE TO LOOK table below for topic
+ADR numbering is sequential from `0000` through `0116`. See the WHERE TO LOOK table below for topic
 groupings.
 
 Live operational evidence (the npm M1 dogfood records and verification procedure in `docs/dogfood/`)
@@ -97,6 +98,7 @@ confirms ADR/spec behavior but is not decision material and does not live here.
 | External CLI stderr hygiene relay                    | `0101`                         | Allowlisted subprocess stderr, spec-owned hygiene filter, classification as enrichment and sealed canonical contract.                                                                                                                     |
 | Invocation identity and external parameters          | `0103`–`0107`, `0109`          | Common workflow identity, builder triplet removal, `invocation-source` and `built-source`, source consolidation, `event_name` in `internalParameters.github`, package-manifest descriptor, actual interface inputs and recompute rules.   |
 | Non-runner dependency media types                    | `0110`                         | Deterministic `mediaType` for concrete artifacts, untyped source descriptors and absent `downloadLocation`.                                                                                                                               |
+| Dependabot version-update merge gates                | `0116`                         | Minor/patch dependency-only automatic approval and merge outside trust-base and coupled-artifact exclusions; required checks, sensitive-path review, and audit remain in force.                                                           |
 
 ## CONVENTIONS
 
