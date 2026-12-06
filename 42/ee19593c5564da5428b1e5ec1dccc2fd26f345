@@ -1,0 +1,23 @@
+docs/decisions/README.ko.md
+  s_df9751ab9852ed::t_dea3b0fd4963e8 297
+docs/decisions/README.md
+  s_df9751ab9852ed::t_dea3b0fd4963e8 302
+docs/decisions/AGENTS.md
+  s_df9751ab9852ed::t_620b9d171d1acb 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42ee19593c5564da5428b1e5ec1dccc2fd26f345",
+  "prompts": {},
+  "sessions": {
+    "s_df9751ab9852ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_db5065094ffeSYHlbVaQ9IPBBX",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    }
+  }
+}
