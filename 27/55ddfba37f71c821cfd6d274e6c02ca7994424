@@ -1,0 +1,24 @@
+.github/workflows/dependabot-auto-merge.yml
+  s_df9751ab9852ed::t_83b9c86b0b8a5c 22-23,25-26,29-35
+  s_df9751ab9852ed::t_bdf7c37fe93af4 24
+.github/workflows/AGENTS.md
+  s_df9751ab9852ed::t_02fc197e0e9d9f 87
+  s_df9751ab9852ed::t_9ee539d56f53ed 80-82,84-85
+  s_df9751ab9852ed::t_20154f76b5fe2c 89-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2755ddfba37f71c821cfd6d274e6c02ca7994424",
+  "prompts": {},
+  "sessions": {
+    "s_df9751ab9852ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ses_db5065094ffeSYHlbVaQ9IPBBX",
+        "model": "unknown"
+      },
+      "human_author": "Yunseo Kim <git@yunseo.kim>"
+    }
+  }
+}
