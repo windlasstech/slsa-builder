@@ -84,9 +84,10 @@ Also: `.github/actionlint.yaml` — scoped suppressions, see below.
   updates. `allowed-dependency-files` lists the exact manifest and lockfile paths eligible for
   automation. Security updates are excluded through `dependabot/fetch-metadata` alert lookup. The
   lookup App needs `Dependabot alerts: Read only` plus read access to contents and pull requests;
-  configure `DEPENDABOT_AUTOMATION_APP_CLIENT_ID` as a repository variable and
-  `DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY` as a Dependabot secret. Lookup or credential failure must
-  prevent approval and merge. The workflow never checks out or executes PR code. GitHub auto-merge,
+  configure `DEPENDABOT_AUTOMATION_APP_CLIENT_ID` as an organization variable with access to
+  selected repositories, and `DEPENDABOT_AUTOMATION_APP_PRIVATE_KEY` as an organization Dependabot
+  secret with the same selected-repository access. Lookup or credential failure must prevent
+  approval and merge. The workflow never checks out or executes PR code. GitHub auto-merge,
   Actions-based pull-request approval, and the required checks must be enabled in repository/ruleset
   settings before this workflow can merge. GitHub Actions bumps change workflow files and are
   therefore intentionally ineligible. The reusable workflow unconditionally refuses approval and
